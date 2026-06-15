@@ -63,12 +63,13 @@ tasks.withType(Javadoc).configureEach {
         if (JavaVersion.current() >= JavaVersion.VERSION_21) {
             addStringOption('-link-modularity-mismatch', 'info')
         }
-        addStringOption('tag', 'apiNote:a:"API Note:"')
-        addStringOption('tag', 'implSpec:a:"Implementation Requirements:"')
-        addStringOption('tag', 'implNote:a:"Implementation Note:"')
+        // 'tag' is a known multi-value Javadoc option; register it through the
+        // dedicated tags property rather than repeated addStringOption('tag', …)
+        // calls, which the preview distribution can no longer copy back.
+        tags = ['apiNote:a:"API Note:"', 'implSpec:a:"Implementation Requirements:"', 'implNote:a:"Implementation Note:"']
         windowTitle = "Groovy ${versions.groovy}"
         docTitle = "Groovy ${versions.groovy}"
-        classpath += project.file('src/main/java') // to pick up package.html
+        classpath.from(project.file('src/main/java')) // to pick up package.html
         locale = 'en_US'
         encoding = 'UTF-8'
         version = true
